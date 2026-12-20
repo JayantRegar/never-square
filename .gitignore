@@ -1,0 +1,9 @@
+# Local planning notes (kept out of the public repo)
+ditail.md
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

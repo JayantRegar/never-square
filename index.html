@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en" data-theme="vellum">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Square: Corners, Stress, and Intentional Tears</title>
+  <meta name="description" content="An interactive engineering lab exploring why airplane windows avoid sharp corners while snack bags add them on purpose.">
+  <meta property="og:title" content="Never Square">
+  <meta property="og:description" content="Drag corners, rotate ovals under 2:1 fuselage loading, scrub a 1954 water-tank fatigue curve, and test a stop-hole repair.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline SVG icon sprite (single consistent stroke system, zero emoji) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6H7l6 6-6 6h11"/>
+      </symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/>
+      </symbol>
+      <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/>
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+      </symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6,4 20,12 6,20"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12l5 5L20 7"/>
+      </symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="8"/>
+      </symbol>
+      <symbol id="i-rect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="6" width="16" height="12" rx="3"/>
+      </symbol>
+      <symbol id="i-slit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="12" x2="20" y2="12"/>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="b-safe" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="currentColor"/></symbol>
+      <symbol id="b-warn" viewBox="0 0 12 12"><polygon points="6,1 11,6 6,11 1,6" fill="currentColor"/></symbol>
+      <symbol id="b-high" viewBox="0 0 12 12"><polygon points="6,1.5 11,10.5 1,10.5" fill="currentColor"/></symbol>
+      <symbol id="b-crit" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Persistent Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#chapter-1" aria-label="Never Square home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="var(--ink)"/>
+          <rect x="9" y="6" width="14" height="20" rx="7" fill="var(--bg-page)"/>
+        </svg>
+        <span class="brand__word">Never Square</span>
+      </a>
+
+      <nav class="chapter-dots" aria-label="Chapters">
+        <a class="chapter-dot" href="#chapter-1" data-chapter-link="1" title="The question" aria-current="step">01</a>
+        <a class="chapter-dot" href="#chapter-2" data-chapter-link="2" title="The detour">02</a>
+        <a class="chapter-dot" href="#chapter-3" data-chapter-link="3" title="Corners and orientation">03</a>
+        <a class="chapter-dot" href="#chapter-4" data-chapter-link="4" title="1954 water-tank lab">04</a>
+        <a class="chapter-dot" href="#chapter-5" data-chapter-link="5" title="Intentional fracture">05</a>
+        <a class="chapter-dot" href="#chapter-6" data-chapter-link="6" title="Blunt the crack tip">06</a>
+        <a class="chapter-dot" href="#chapter-7" data-chapter-link="7" title="Mini studio">07</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-chapter-btn"
+        id="mobile-chapter-btn"
+        aria-expanded="false"
+        aria-controls="mobile-sheet"
+      >
+        <span class="mono" id="mobile-chapter-label">01 / 07</span>
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--icon" id="open-science-btn" aria-label="Open equations and assumptions drawer" title="Science drawer (S)">
+          <svg class="icon" aria-hidden="true"><use href="#i-sigma"/></svg>
+          <span class="header-label">Science</span>
+        </button>
+        <button type="button" class="btn btn--icon" id="sound-toggle-btn" aria-pressed="false" aria-label="Enable synthesized sound effects" title="Toggle sound (M)">
+          <svg class="icon" id="sound-icon" aria-hidden="true"><use href="#i-sound-off"/></svg>
+        </button>
+        <button type="button" class="btn btn--icon" id="global-reset-btn" aria-label="Reset active experiment" title="Reset active chapter (R)">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Chapter Jump Sheet -->
+  <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" hidden></div>
+  <nav class="mobile-sheet" id="mobile-sheet" aria-label="Jump to chapter" hidden>
+    <a class="mobile-sheet__link" href="#chapter-1" data-chapter-link="1"><span>The question</span><span class="mono">01</span></a>
+    <a class="mobile-sheet__link" href="#chapter-2" data-chapter-link="2"><span>The detour</span><span class="mono">02</span></a>
+    <a class="mobile-sheet__link" href="#chapter-3" data-chapter-link="3"><span>Corners and orientation</span><span class="mono">03</span></a>
+    <a class="mobile-sheet__link" href="#chapter-4" data-chapter-link="4"><span>1954 water-tank lab</span><span class="mono">04</span></a>
+    <a class="mobile-sheet__link" href="#chapter-5" data-chapter-link="5"><span>Intentional fracture</span><span class="mono">05</span></a>
+    <a class="mobile-sheet__link" href="#chapter-6" data-chapter-link="6"><span>Blunt the crack tip</span><span class="mono">06</span></a>
+    <a class="mobile-sheet__link" href="#chapter-7" data-chapter-link="7"><span>Mini studio</span><span class="mono">07</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- CHAPTER 01: HERO (Split live Canvas rig fitting 1280x800 cleanly) -->
+    <section class="hero-section" id="chapter-1" data-chapter="1" aria-labelledby="ch1-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="ch1-title">Never square.</h1>
+          <p class="hero-copy__lede">Why airplane windows avoid sharp corners while snack bags add them.</p>
+          <div class="hero-copy__actions">
+            <a class="btn btn--primary" href="#chapter-2">
+              <span>Start experiment</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+            <button type="button" class="btn btn--quiet" data-open-science="equations">
+              <span>Equations</span>
+            </button>
+          </div>
+          <p class="hero-copy__note">About 9 minutes, runs offline, no accounts.</p>
+        </div>
+
+        <div class="hero-rig">
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Fig. 01 Coupon test rig</span>
+              <div class="rig-head__actions">
+                <span class="model-badge model-badge--simplified" id="hero-model-badge" role="status">Simplified model</span>
+                <button type="button" class="btn btn--quiet btn--sm" data-flow-toggle aria-pressed="false" aria-label="Pause streamline animation">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pause"/></svg>
+                  <span>Pause</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage canvas-stage--hero">
+              <canvas id="hero-canvas" role="img" aria-label="Live aluminum coupon plate showing peak stress concentration around a rounded square cutout"></canvas>
+            </div>
+
+            <div class="telemetry-bar">
+              <div class="telemetry-kt">
+                <span class="telemetry-kt__label">Peak K<sub>t</sub></span>
+                <span class="telemetry-kt__value" id="hero-kt-val">5.20×</span>
+              </div>
+              <div class="gauge-block">
+                <div class="gauge-meta">
+                  <span class="band-pill" id="hero-band-pill" data-band="high">
+                    <svg class="icon icon--sm" id="hero-band-icon" aria-hidden="true"><use href="#b-high"/></svg>
+                    <span id="hero-band-text">High</span>
+                  </span>
+                  <span class="mono" id="hero-rho-text">r = 2.0 mm</span>
+                </div>
+                <div class="gauge-track" aria-hidden="true">
+                  <div class="gauge-fill" id="hero-gauge-fill" data-band="high"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="instrument-bay">
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="hero-radius-slider">Corner radius</label>
+                  <span class="control-val" id="hero-radius-val">2.0 mm</span>
+                </div>
+                <input class="mech-slider" id="hero-radius-slider" type="range" min="0.5" max="24" step="0.5" value="2">
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>0.5</span><span>6</span><span>12</span><span>18</span><span>24 mm</span>
+                </div>
+              </div>
+              <div class="seg-group" role="group" aria-label="Hero shape presets">
+                <button type="button" class="seg-btn" data-hero-preset="square" aria-pressed="true">Square</button>
+                <button type="button" class="seg-btn" data-hero-preset="rounded" aria-pressed="false">Rounded</button>
+                <button type="button" class="seg-btn" data-hero-preset="oval" aria-pressed="false">Tall oval</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTERS 02 & 03: DUAL-RAIL SCROLLYTELLING LAB -->
+    <section class="scrolly-band" aria-label="Flow detour and orientation lab">
+      <div class="container scrolly-grid">
+        <div class="scrolly-story">
+          <!-- Chapter 02 -->
+          <article class="story-chapter" id="chapter-2" data-chapter="2" aria-labelledby="ch2-title">
+            <h2 id="ch2-title">Even a round hole multiplies edge stress.</h2>
+            <div class="story-chapter__body">
+              <p>Before sharp corners even show up, try cutting one smooth circle out of a solid plate. Tension that once marched straight across now has to crowd around the sides.</p>
+              <p>Drag the diameter slider and watch the readout. In a wide sheet, an isolated circle holds exact Kirsch (1898) stress at <strong>3.00×</strong> regardless of hole size.</p>
+            </div>
+
+            <div class="instrument-bay instrument-bay--standalone">
+              <div class="seg-group" role="group" aria-label="Plate cutout mode">
+                <button type="button" class="seg-btn" data-detour-mode="solid" aria-pressed="false">Solid plate</button>
+                <button type="button" class="seg-btn" data-detour-mode="circle" aria-pressed="true">Round hole</button>
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="detour-diameter-slider">Hole diameter</label>
+                  <span class="control-val" id="detour-diameter-val">36 mm</span>
+                </div>
+                <input class="mech-slider" id="detour-diameter-slider" type="range" min="12" max="58" step="1" value="36">
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>12</span><span>24</span><span>36</span><span>48</span><span>58 mm</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="note-strip"><strong>Honest label:</strong> Bent lines show a potential-flow detour analogy, not literal paths inside solid aluminum. The 3.00× readout is exact Kirsch elasticity math.</p>
+
+            <div class="chapter-nav-row">
+              <a class="btn btn--quiet btn--sm" href="#chapter-1">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                <span>Back</span>
+              </a>
+              <a class="btn btn--sm" href="#chapter-3">
+                <span>Next: corners</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Chapter 03 -->
+          <article class="story-chapter" id="chapter-3" data-chapter="3" aria-labelledby="ch3-title">
+            <h2 id="ch3-title">Corners, angle, and cabin pressure work together.</h2>
+            <div class="story-chapter__body">
+              <p>A pressurized fuselage pulls roughly twice as hard around its circumference (hoop load) as it does nose to tail (axial load).</p>
+              <p>Toggle <strong>2:1 cylinder</strong> load, choose the tall oval, and rotate it toward 90°. At 0° it spreads stress to <strong>1.50×</strong>; rotated sideways it spikes to <strong>4.50×</strong>.</p>
+            </div>
+
+            <div class="eq-box" aria-label="Inglis equation variable caliper highlights">
+              <span>K<sub>t</sub> = 1 + 2(</span>
+              <button type="button" class="var-pill" data-caliper="a" aria-pressed="false" title="Highlight perpendicular semi-axis a">a</button>
+              <span>/</span>
+              <button type="button" class="var-pill" data-caliper="b" aria-pressed="false" title="Highlight parallel semi-axis b">b</button>
+              <span>) = 1 + 2√(a/</span>
+              <button type="button" class="var-pill" data-caliper="rho" aria-pressed="false" title="Highlight tip curvature radius rho">ρ</button>
+              <span>)</span>
+            </div>
+
+            <div class="instrument-bay instrument-bay--standalone">
+              <div class="seg-group" role="group" aria-label="Loading ratio">
+                <button type="button" class="seg-btn" data-lab-load="uniaxial" aria-pressed="true">1:0 pull</button>
+                <button type="button" class="seg-btn" data-lab-load="cylinder" aria-pressed="false">2:1 cylinder</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Chapter 3 cutout presets">
+                <button type="button" class="seg-btn" data-lab-shape="rounded" aria-pressed="false">Square</button>
+                <button type="button" class="seg-btn" data-lab-shape="circle" aria-pressed="false">Circle</button>
+                <button type="button" class="seg-btn" data-lab-shape="oval" aria-pressed="true">Tall oval</button>
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="lab-radius-slider">Corner radius</label>
+                  <span class="control-val" id="lab-radius-val">10.0 mm</span>
+                </div>
+                <input class="mech-slider" id="lab-radius-slider" type="range" min="0.5" max="24" step="0.5" value="10">
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="lab-angle-slider">Rotation angle</label>
+                  <span class="control-val" id="lab-angle-val">0° (tall)</span>
+                </div>
+                <input class="mech-slider" id="lab-angle-slider" type="range" min="0" max="90" step="1" value="0">
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>0° tall</span><span>45°</span><span>90° wide</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn--quiet btn--sm" data-open-science="equations">
+                <span>Inspect biaxial formula</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sigma"/></svg>
+              </button>
+            </div>
+
+            <p class="note-strip note-strip--warn"><strong>One major principle, not the only one:</strong> 2:1 stress balance helps explain vertical ovals, but real aircraft windows are also shaped by frame and stringer spacing, seal mounting, cabin walls, and passenger sightlines.</p>
+
+            <div class="chapter-nav-row">
+              <a class="btn btn--quiet btn--sm" href="#chapter-2">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                <span>Back</span>
+              </a>
+              <a class="btn btn--sm" href="#chapter-4">
+                <span>Next: 1954 tank</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sticky shared live Canvas for Chapters 02-03 -->
+        <div class="sticky-lab-col">
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title" id="scrolly-fig-title">Fig. 02 Flow detour rig</span>
+              <div class="rig-head__actions">
+                <span class="model-badge model-badge--analytical" id="scrolly-model-badge" role="status">Analytical</span>
+                <span class="model-badge model-badge--analogy">Flow analogy</span>
+                <button type="button" class="btn btn--quiet btn--sm" data-flow-toggle aria-pressed="false" aria-label="Pause streamline animation">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pause"/></svg>
+                  <span>Pause</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="scrolly-canvas" role="img" aria-label="Interactive stress rig illustrating detour lines, dimension calipers, and peak stress concentration"></canvas>
+            </div>
+
+            <div class="telemetry-bar">
+              <div class="telemetry-kt">
+                <span class="telemetry-kt__label">Peak K<sub>t</sub></span>
+                <span class="telemetry-kt__value" id="scrolly-kt-val">3.00×</span>
+              </div>
+              <div class="gauge-block">
+                <div class="gauge-meta">
+                  <span class="band-pill" id="scrolly-band-pill" data-band="warn">
+                    <svg class="icon icon--sm" id="scrolly-band-icon" aria-hidden="true"><use href="#b-warn"/></svg>
+                    <span id="scrolly-band-text">Moderate</span>
+                  </span>
+                  <span class="mono" id="scrolly-load-summary">1:0 uniaxial</span>
+                </div>
+                <div class="gauge-track" aria-hidden="true">
+                  <div class="gauge-fill" id="scrolly-gauge-fill" data-band="warn"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rig-caption" id="scrolly-caption">Flow lines are a visual detour analogy, not real metal stress paths. Click a, b, or ρ to highlight calipers.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: DARK NAVY WATER-TANK LAB -->
+    <section class="chapter-band chapter-band--tank" id="chapter-4" data-chapter="4" aria-labelledby="ch4-title">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-head__left">
+            <h2 id="ch4-title">Two Comet airframes taught the same lesson.</h2>
+            <p class="chapter-head__intro">Engineers submerged a test fuselage in water so a rupture would split safely instead of exploding with compressed air. History and our simplified curve stay separated below.</p>
+          </div>
+          <span class="model-badge model-badge--simplified" role="status">Simplified model</span>
+        </div>
+
+        <!-- Mandatory FAA Historical Separation -->
+        <div class="history-pair">
+          <div class="history-note">
+            <span class="history-note__id">G-ALYP (BOAC Flight 781, Jan 1954)</span>
+            <p>In-flight breakup near Elba. Recovered wreckage traced fatigue cracking to a corner near the squarish ADF (Automatic Direction Finder) roof window cutout.</p>
+          </div>
+          <div class="history-note">
+            <span class="history-note__id">G-ALYU (RAE Farnborough water tank)</span>
+            <p>A separate test aircraft. After 1,230 real pressurized flights, it failed after 1,830 simulated tank flights (3,060 total cycles) at a squarish forward escape hatch corner.</p>
+          </div>
+        </div>
+
+        <div class="tank-grid">
+          <!-- Tank Canvas Rig -->
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Fig. 04 Water-tank panel (simulated)</span>
+              <span class="mono" id="tank-pressure-readout">0.00 psi</span>
+            </div>
+
+            <div class="canvas-stage canvas-stage--tank">
+              <canvas id="tank-canvas" role="img" aria-label="Simulated dark navy water-tank cutout panel showing corner crack progression"></canvas>
+            </div>
+
+            <div class="tank-stats">
+              <div class="tank-stat">
+                <span class="tank-stat__label">Simulated cycles</span>
+                <span class="tank-stat__val" id="tank-cycles-val">0</span>
+              </div>
+              <div class="tank-stat">
+                <span class="tank-stat__label">Crack length</span>
+                <span class="tank-stat__val" id="tank-crack-val">0.0 mm</span>
+              </div>
+              <div class="tank-stat">
+                <span class="tank-stat__label">Local peak K<sub>t</sub></span>
+                <span class="tank-stat__val" id="tank-kt-val">4.68×</span>
+              </div>
+            </div>
+
+            <div class="instrument-bay">
+              <div class="seg-group" role="group" aria-label="Tank cutout geometry preset">
+                <button type="button" class="seg-btn" data-tank-preset="sharp" aria-pressed="true">Sharp corner (2 mm)</button>
+                <button type="button" class="seg-btn" data-tank-preset="oval" aria-pressed="false">Tall oval (20 × 40 mm)</button>
+              </div>
+              <div class="hero-copy__actions">
+                <button type="button" class="btn btn--primary btn--sm" id="tank-step-btn">+250 cycles</button>
+                <button type="button" class="btn btn--sm" id="tank-run-btn" aria-pressed="false">
+                  <svg class="icon icon--sm" id="tank-run-icon" aria-hidden="true"><use href="#i-play"/></svg>
+                  <span id="tank-run-label">Auto-run</span>
+                </button>
+                <button type="button" class="btn btn--quiet btn--sm" id="tank-reset-btn">Reset tank</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrubbable SVG Fatigue Graph -->
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Crack length vs simulated cycles</span>
+              <span class="mono" id="tank-scrub-status">Live head</span>
+            </div>
+
+            <div class="graph-wrap">
+              <svg class="fatigue-svg" id="fatigue-svg" viewBox="0 0 460 280" role="slider" tabindex="0" aria-label="Scrubbable crack length versus simulated cycles graph" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+                <g id="fatigue-grid"></g>
+                <!-- G-ALYU historical reference line (separate from sim data) -->
+                <line id="galyu-ref-line" x1="120" y1="30" x2="120" y2="232" stroke="var(--accent-cobalt)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <g id="galyu-ref-badge" transform="translate(126, 44)">
+                  <rect width="182" height="18" rx="4" fill="var(--surface-card)" opacity="0.92"/>
+                  <text id="galyu-ref-label" x="6" y="13" fill="var(--accent-cobalt)" font-family="var(--font-mono)" font-size="9.5">G-ALYU ref: 1,830 tank flights</text>
+                </g>
+                <!-- Rupture threshold -->
+                <line x1="48" y1="30" x2="438" y2="30" stroke="var(--stress-crit)" stroke-width="1" stroke-dasharray="3 4"/>
+                <text x="54" y="21" fill="var(--stress-crit-text)" font-family="var(--font-mono)" font-size="9.5">Simulated rupture (32 mm)</text>
+                <!-- Axes -->
+                <line x1="48" y1="232" x2="438" y2="232" stroke="var(--line-ruler)" stroke-width="1.5"/>
+                <line x1="48" y1="22" x2="48" y2="232" stroke="var(--line-ruler)" stroke-width="1.5"/>
+                <text x="242" y="268" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5">Simulated cycles (N)</text>
+                <text x="15" y="128" text-anchor="middle" transform="rotate(-90 15 128)" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5">Crack (mm)</text>
+                <g id="fatigue-ticks"></g>
+                <!-- Live curve path & points -->
+                <path id="fatigue-path" fill="none" stroke="var(--tank-amber)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                <g id="fatigue-dots"></g>
+                <!-- Scrubber vertical bar -->
+                <line id="fatigue-scrub-line" x1="48" y1="22" x2="48" y2="232" stroke="var(--ink)" stroke-width="1.4" opacity="0"/>
+                <circle id="fatigue-active-dot" cx="48" cy="232" r="5.5" fill="var(--tank-amber)" stroke="var(--bg-page)" stroke-width="2"/>
+                <g id="fatigue-tooltip" transform="translate(60, 180)">
+                  <rect width="128" height="36" rx="5" fill="var(--surface-card)" stroke="var(--line-strong)" stroke-width="1.2"/>
+                  <text id="fatigue-tt-line1" x="8" y="15" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="700">0 cycles</text>
+                  <text id="fatigue-tt-line2" x="8" y="29" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">0.0 mm crack</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="rig-caption">Click or drag anywhere along the curve to rewind the panel to that cycle. Dashed line marks G-ALYU’s real tank-flight count for reference only; our curve uses a simplified educational model.</div>
+          </div>
+        </div>
+
+        <div class="chapter-nav-row">
+          <a class="btn btn--quiet btn--sm" href="#chapter-3">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            <span>Back</span>
+          </a>
+          <a class="btn btn--sm" href="#chapter-5">
+            <span>Next: chip bags</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: INTENTIONAL FRACTURE (CHIP-BAG V-NOTCH DUEL) -->
+    <section class="chapter-band" id="chapter-5" data-chapter="5" aria-labelledby="ch5-title">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-head__left">
+            <h2 id="ch5-title">Snack wrappers put sharp corners there on purpose.</h2>
+            <p class="chapter-head__intro">The exact stress multiplier that endangered airplane cabins saves your fingernails. Pull both wrappers together to compare a flat sealed rim against a tiny V-notch.</p>
+          </div>
+          <span class="model-badge model-badge--simplified" role="status">Simplified model</span>
+        </div>
+
+        <div class="duel-grid">
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Wrapper A: Flat sealed edge</span>
+              <span class="mono" id="bag-flat-status">Resisting</span>
+            </div>
+            <svg class="foil-svg" id="foil-flat-svg" viewBox="0 0 380 220" role="img" aria-label="Diagram of a flat sealed foil snack wrapper stretching under pull force">
+              <g id="flat-left-half">
+                <rect x="44" y="42" width="146" height="136" rx="4" fill="var(--canvas-foil-a)" stroke="var(--ink)" stroke-width="2"/>
+                <rect x="44" y="42" width="146" height="18" fill="var(--canvas-foil-stripe)" opacity="0.22"/>
+                <line x1="60" y1="68" x2="60" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="66" y1="68" x2="66" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <text x="118" y="114" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">Flat rim</text>
+                <text x="118" y="132" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">factor ~1.0×</text>
+              </g>
+              <g id="flat-right-half">
+                <rect x="190" y="42" width="146" height="136" rx="4" fill="var(--canvas-foil-b)" stroke="var(--ink)" stroke-width="2"/>
+                <rect x="190" y="42" width="146" height="18" fill="var(--canvas-foil-stripe)" opacity="0.22"/>
+                <line x1="314" y1="68" x2="314" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="320" y1="68" x2="320" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <text x="256" y="114" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">No notch</text>
+                <text x="256" y="132" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">tear at ~100%</text>
+              </g>
+              <line id="flat-seam" x1="190" y1="42" x2="190" y2="178" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="190" y="202" text-anchor="middle" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="10">Force spread along entire sealed edge</text>
+            </svg>
+          </div>
+
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Wrapper B: Tiny V-notch (r = 0.1 mm)</span>
+              <span class="mono" id="bag-notch-status">Ready</span>
+            </div>
+            <svg class="foil-svg" id="foil-notch-svg" viewBox="0 0 380 220" role="img" aria-label="Diagram of a notched foil snack wrapper concentrating pull force and tearing cleanly">
+              <g id="notch-left-half">
+                <path d="M44 42 H182 L190 62 L190 178 H44 Z" fill="var(--canvas-foil-a)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M44 42 H182 L189 60 H44 Z" fill="var(--canvas-foil-stripe)" opacity="0.26"/>
+                <line x1="60" y1="68" x2="60" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="66" y1="68" x2="66" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <text x="118" y="114" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">V-notch</text>
+                <text x="118" y="132" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">factor ~7.5×</text>
+              </g>
+              <g id="notch-right-half">
+                <path d="M198 42 H336 V178 H190 L190 62 Z" fill="var(--canvas-foil-b)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M198 42 H336 V60 H191 Z" fill="var(--canvas-foil-stripe)" opacity="0.26"/>
+                <line x1="314" y1="68" x2="314" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="320" y1="68" x2="320" y2="170" stroke="var(--line-strong)" stroke-width="1"/>
+                <text x="256" y="114" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">Focused tip</text>
+                <text x="256" y="132" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">tear at ~13.3%</text>
+              </g>
+              <circle id="notch-stress-ring" cx="190" cy="62" r="10" fill="none" stroke="var(--stress-crit)" stroke-width="2" opacity="0.2"/>
+              <path id="notch-tear-path" d="M190 62 L190 178" fill="none" stroke="var(--stress-crit)" stroke-width="2.5" stroke-dasharray="120" stroke-dashoffset="120"/>
+              <text x="190" y="202" text-anchor="middle" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="10">Notch tip amplifies pull until the film unzips</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="instrument-bay instrument-bay--standalone">
+          <div class="control-row">
+            <div class="control-row__head">
+              <label for="bag-pull-slider">Pull force on both wrappers</label>
+              <span class="control-val" id="bag-pull-val">0%</span>
+            </div>
+            <input class="mech-slider" id="bag-pull-slider" type="range" min="0" max="100" step="1" value="0">
+            <div class="slider-ticks" aria-hidden="true">
+              <span>0%</span><span>13.3% notch opens</span><span>50%</span><span>100%</span>
+            </div>
+          </div>
+          <div class="hero-copy__actions">
+            <button type="button" class="btn btn--quiet btn--sm" id="bag-reset-btn">Reset wrappers</button>
+            <span class="mono" id="bag-note-readout">Drag past 14% to start the notched tear.</span>
+          </div>
+        </div>
+
+        <div class="cousins-row" role="group" aria-label="Everyday intentional fracture examples">
+          <button type="button" class="cousin-btn" data-cousin="snack" aria-pressed="true">
+            <span class="cousin-btn__title">Condiment V-notch</span>
+            <span class="cousin-btn__desc">Tiny edge cut starts a straight rip across thin foil without scissors.</span>
+          </button>
+          <button type="button" class="cousin-btn" data-cousin="stamp" aria-pressed="false">
+            <span class="cousin-btn__title">Perforated ticket edge</span>
+            <span class="cousin-btn__desc">A row of close holes lowers remaining material and creates predictable tear bridges.</span>
+          </button>
+          <button type="button" class="cousin-btn" data-cousin="tape" aria-pressed="false">
+            <span class="cousin-btn__title">Tape dispenser teeth</span>
+            <span class="cousin-btn__desc">Sharp metal points punch starter nicks directly into the film under light tension.</span>
+          </button>
+        </div>
+
+        <div class="chapter-nav-row">
+          <a class="btn btn--quiet btn--sm" href="#chapter-4">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            <span>Back</span>
+          </a>
+          <a class="btn btn--sm" href="#chapter-6">
+            <span>Next: stop-hole</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: BLUNT THE CRACK TIP (STOP-HOLE EXPERIMENT) -->
+    <section class="chapter-band" id="chapter-6" data-chapter="6" aria-labelledby="ch6-title">
+      <div class="container split-lab">
+        <div class="split-lab__copy">
+          <h2 id="ch6-title">Blunt the crack tip to drop peak stress.</h2>
+          <p>A 32 mm crack with a razor tip (ρ = 0.08 mm) hits an Inglis stress factor of <strong>41.0×</strong>. Pick a repair tool and click the crack tip (or use the apply button) to test what actually changes.</p>
+
+          <div class="tool-bay" role="group" aria-label="Crack repair tools">
+            <button type="button" class="tool-btn" data-repair-tool="paint" aria-pressed="false">
+              <span class="tool-btn__name">1. Patch paint</span>
+              <span class="tool-btn__hint">Hides surface only</span>
+            </button>
+            <button type="button" class="tool-btn" data-repair-tool="clamp" aria-pressed="false">
+              <span class="tool-btn__name">2. Side clamp</span>
+              <span class="tool-btn__hint">Holds sides partly</span>
+            </button>
+            <button type="button" class="tool-btn" data-repair-tool="drill" aria-pressed="true">
+              <span class="tool-btn__name">3. Stop-hole drill</span>
+              <span class="tool-btn__hint">Rounds tip (ρ = 4.5 mm)</span>
+            </button>
+          </div>
+
+          <div class="hero-copy__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="apply-tool-btn">Apply tool to crack tip</button>
+            <button type="button" class="btn btn--quiet btn--sm" id="test-pressure-btn">Re-pressurize</button>
+            <button type="button" class="btn btn--quiet btn--sm" id="stop-reset-btn">Reset crack</button>
+          </div>
+
+          <div class="status-banner" id="stop-status-banner" role="status">Ready: sharp tip sits at 41.0× stress concentration. Select a tool and apply it at the tip.</div>
+
+          <p class="note-strip note-strip--warn"><strong>What a stop-hole does and does not do:</strong> Drilling a round hole does not make the surrounding aluminum stronger. It increases the tip radius ρ to blunt the local peak (41.0× down to 6.33×, an 84.6% drop). Under continued cyclic loads a crack can still re-initiate at the hole edge, so real repairs require a doubler patch or part replacement.</p>
+        </div>
+
+        <div class="rig-card">
+          <div class="rig-head">
+            <span class="rig-head__title">Fig. 06 Crack-tip arrest rig (a = 32 mm)</span>
+            <span class="model-badge model-badge--analytical" role="status">Inglis exact tip K<sub>t</sub></span>
+          </div>
+
+          <div class="canvas-stage canvas-stage--stop canvas-stage--drill" id="stop-canvas-wrap">
+            <canvas id="stop-canvas" role="img" aria-label="Interactive plate containing a sharp 32 mm crack tip where paint, side clamp, or stop-hole drill can be applied"></canvas>
+          </div>
+
+          <div class="telemetry-bar">
+            <div class="telemetry-kt">
+              <span class="telemetry-kt__label">Tip K<sub>t</sub></span>
+              <span class="telemetry-kt__value" id="stop-kt-val">41.0×</span>
+            </div>
+            <div class="gauge-block">
+              <div class="gauge-meta">
+                <span class="band-pill" id="stop-band-pill" data-band="crit">
+                  <svg class="icon icon--sm" id="stop-band-icon" aria-hidden="true"><use href="#b-crit"/></svg>
+                  <span id="stop-band-text">Critical</span>
+                </span>
+                <span class="mono" id="stop-rho-readout">ρ = 0.08 mm</span>
+              </div>
+              <div class="gauge-track" aria-hidden="true">
+                <div class="gauge-fill" id="stop-gauge-fill" data-band="crit"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rig-caption">Click directly inside the glowing target ring at the crack tip, or press Apply tool to crack tip for keyboard access.</div>
+        </div>
+      </div>
+
+      <div class="container chapter-nav-row">
+        <a class="btn btn--quiet btn--sm" href="#chapter-5">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          <span>Back</span>
+        </a>
+        <a class="btn btn--sm" href="#chapter-7">
+          <span>Next: mini studio</span>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07: MINI ENGINEERING STUDIO -->
+    <section class="chapter-band" id="chapter-7" data-chapter="7" aria-labelledby="ch7-title">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-head__left">
+            <h2 id="ch7-title">Mini engineering studio.</h2>
+            <p class="chapter-head__intro">Place up to three cutouts, drag handles to resize or rotate, toggle magnetic snapping guides, and undo or redo up to 30 edits.</p>
+          </div>
+          <span class="model-badge model-badge--simplified" role="status">Simplified multi-cutout term</span>
+        </div>
+
+        <div class="studio-toolbar">
+          <div class="studio-toolbar__group" role="group" aria-label="Studio material mode">
+            <button type="button" class="btn btn--sm" data-studio-mode="aluminum" aria-pressed="true">Aluminum sheet</button>
+            <button type="button" class="btn btn--quiet btn--sm" data-studio-mode="foil" aria-pressed="false">Thin tear film</button>
+          </div>
+          <div class="studio-toolbar__group">
+            <button type="button" class="btn btn--quiet btn--sm" id="studio-undo-btn" disabled title="Undo (Ctrl+Z)">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-undo"/></svg>
+              <span>Undo</span>
+            </button>
+            <button type="button" class="btn btn--quiet btn--sm" id="studio-redo-btn" disabled title="Redo (Ctrl+Shift+Z)">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-redo"/></svg>
+              <span>Redo</span>
+            </button>
+            <button type="button" class="btn btn--quiet btn--sm" id="studio-snap-btn" aria-pressed="true">Snap: on</button>
+            <button type="button" class="btn btn--quiet btn--sm" id="studio-reset-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="rig-card">
+            <div class="rig-head">
+              <span class="rig-head__title">Fig. 07 Panel 120 × 80 mm</span>
+              <div class="seg-group" role="group" aria-label="Studio load mode">
+                <button type="button" class="seg-btn" data-studio-load="uniaxial" aria-pressed="false">1:0 pull</button>
+                <button type="button" class="seg-btn" data-studio-load="cylinder" aria-pressed="true">2:1 cylinder</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage canvas-stage--studio canvas-stage--interactive" id="studio-canvas-wrap">
+              <canvas id="studio-canvas" role="img" aria-label="Interactive 120 by 80 millimeter drafting panel with draggable cutouts, rulers, and snapping guides"></canvas>
+            </div>
+
+            <div class="telemetry-bar">
+              <div class="telemetry-kt">
+                <span class="telemetry-kt__label" id="studio-metric-label">Panel K<sub>t</sub></span>
+                <span class="telemetry-kt__value" id="studio-kt-val">1.50×</span>
+              </div>
+              <div class="gauge-block">
+                <div class="gauge-meta">
+                  <span class="band-pill" id="studio-band-pill" data-band="safe">
+                    <svg class="icon icon--sm" id="studio-band-icon" aria-hidden="true"><use href="#b-safe"/></svg>
+                    <span id="studio-band-text">Low</span>
+                  </span>
+                  <span class="mono" id="studio-gap-text">1 cutout active</span>
+                </div>
+                <div class="gauge-track" aria-hidden="true">
+                  <div class="gauge-fill" id="studio-gauge-fill" data-band="safe"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rig-caption" id="studio-caption">Drag shapes directly, drag cobalt corner handles to resize, or drag the top lollipop handle to rotate.</div>
+          </div>
+
+          <div class="studio-side">
+            <div class="instrument-bay instrument-bay--standalone">
+              <div class="control-row__head">
+                <span>Add cutout (max 3)</span>
+                <span class="mono" id="studio-count-val">1 / 3</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Add cutout">
+                <button type="button" class="seg-btn" data-studio-add="circle">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-circle"/></svg>
+                  <span>Circle</span>
+                </button>
+                <button type="button" class="seg-btn" data-studio-add="rounded">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-rect"/></svg>
+                  <span>Rect</span>
+                </button>
+                <button type="button" class="seg-btn" data-studio-add="slit">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-slit"/></svg>
+                  <span>Slit</span>
+                </button>
+              </div>
+
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="studio-w-slider">Width</label>
+                  <span class="control-val" id="studio-w-val">20 mm</span>
+                </div>
+                <input class="mech-slider" id="studio-w-slider" type="range" min="6" max="54" step="1" value="20">
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="studio-h-slider">Height</label>
+                  <span class="control-val" id="studio-h-val">40 mm</span>
+                </div>
+                <input class="mech-slider" id="studio-h-slider" type="range" min="4" max="58" step="1" value="40">
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="studio-r-slider">Corner radius</label>
+                  <span class="control-val" id="studio-r-val">10.0 mm</span>
+                </div>
+                <input class="mech-slider" id="studio-r-slider" type="range" min="0.2" max="24" step="0.2" value="10">
+              </div>
+              <div class="control-row">
+                <div class="control-row__head">
+                  <label for="studio-angle-slider">Angle</label>
+                  <span class="control-val" id="studio-angle-val">0°</span>
+                </div>
+                <input class="mech-slider" id="studio-angle-slider" type="range" min="0" max="90" step="1" value="0">
+              </div>
+
+              <div class="control-row" id="studio-foil-pull-row" hidden>
+                <div class="control-row__head">
+                  <label for="studio-foil-slider">Film pull force</label>
+                  <span class="control-val" id="studio-foil-val">0%</span>
+                </div>
+                <input class="mech-slider" id="studio-foil-slider" type="range" min="0" max="100" step="1" value="0">
+              </div>
+
+              <div class="hero-copy__actions">
+                <button type="button" class="btn btn--quiet btn--sm" id="studio-dup-btn">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Duplicate</span>
+                </button>
+                <button type="button" class="btn btn--quiet btn--sm" id="studio-del-btn">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+
+            <ul class="challenge-list" aria-label="Studio design challenges">
+              <li class="challenge-item" id="ch-low-stress" data-done="false">
+                <svg class="challenge-item__mark" aria-hidden="true"><use href="#i-circle" id="ch-low-icon"/></svg>
+                <div>
+                  <div class="challenge-item__title">Low-stress design challenge</div>
+                  <div class="challenge-item__desc">Aluminum mode, 2:1 load, 3 cutouts with combined K<sub>t</sub> under 2.8× and safe spacing. Low K<sub>t</sub> is not aircraft certification.</div>
+                </div>
+              </li>
+              <li class="challenge-item" id="ch-easy-tear" data-done="false">
+                <svg class="challenge-item__mark" aria-hidden="true"><use href="#i-circle" id="ch-tear-icon"/></svg>
+                <div>
+                  <div class="challenge-item__title">Easy-tear notch challenge</div>
+                  <div class="challenge-item__desc">Thin tear film mode with a sharp slit or notch that initiates cleanly below 15% pull force.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTRO: TAKEAWAY & TRANSPARENCY SUMMARY -->
+    <section class="outro-band" aria-labelledby="outro-title">
+      <div class="container outro-grid">
+        <div>
+          <h2 id="outro-title">Geometry directs where stress gathers.</h2>
+          <p style="margin-top: var(--space-sm); color: var(--ink-muted);">Airplanes round every opening so cabins survive thousands of pressure cycles. Snack wrappers sharpen one tiny point so a light pinch starts a clean tear. Same elasticity rule, opposite goals.</p>
+          <div class="hero-copy__actions" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn--primary btn--sm" id="copy-summary-btn">Copy lab summary</button>
+            <button type="button" class="btn btn--quiet btn--sm" data-open-science="assumptions">Read assumptions</button>
+          </div>
+          <p class="inline-feedback" id="copy-summary-feedback" aria-live="polite"></p>
+        </div>
+
+        <ul class="summary-list" aria-label="Completed studio challenges and model overview">
+          <li><span>Low-stress design challenge</span><strong class="mono" id="summary-low-status">Not done</strong></li>
+          <li><span>Easy-tear notch challenge</span><strong class="mono" id="summary-tear-status">Not done</strong></li>
+          <li><span>Exact elasticity math</span><span class="mono">Kirsch 1898 / Inglis 1913</span></li>
+          <li><span>Educational simplifications</span><span class="mono">Rounded blend, fatigue, foil</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>Never Square: Engineered by Jayant Regar. Interactive engineering explorable built with HTML, CSS, vanilla ES modules, 2D Canvas, and inline SVG.</span>
+      <button type="button" class="btn btn--quiet btn--sm" data-open-science="refs">Sources and references</button>
+    </div>
+  </footer>
+
+  <!-- Slide-over Learn the Science Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="science-drawer" id="science-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h3 id="drawer-title">Learn the science</h3>
+      <button type="button" class="btn btn--icon" id="close-science-btn" aria-label="Close science drawer">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="drawer-tabs" role="tablist" aria-label="Science drawer sections">
+      <button type="button" class="seg-btn" role="tab" id="tab-equations" data-drawer-tab="equations" aria-selected="true" aria-controls="panel-equations">Equations</button>
+      <button type="button" class="seg-btn" role="tab" id="tab-assumptions" data-drawer-tab="assumptions" aria-selected="false" aria-controls="panel-assumptions" tabindex="-1">Assumptions</button>
+      <button type="button" class="seg-btn" role="tab" id="tab-refs" data-drawer-tab="refs" aria-selected="false" aria-controls="panel-refs" tabindex="-1">References</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-panel" id="panel-equations" role="tabpanel" aria-labelledby="tab-equations">
+        <div class="drawer-block">
+          <h4>Inglis elliptical hole (1913)</h4>
+          <div class="drawer-eq">K_t = 1 + 2(a / b) = 1 + 2 * sqrt(a / rho)</div>
+          <p><code>a</code> is the semi-axis perpendicular to the primary tensile load, <code>b</code> is parallel to the load, and <code>rho = b^2 / a</code> is the tip radius of curvature.</p>
+        </div>
+        <div class="drawer-block">
+          <h4>Kirsch / Inglis biaxial superposition</h4>
+          <div class="drawer-eq">sigma_side = sigma * (1 + 2(a/b) - lambda)<br>sigma_top  = sigma * (lambda*(1 + 2(b/a)) - 1)</div>
+          <p>Uniaxial pull uses <code>lambda = 0</code>. A pressurized cylindrical fuselage uses <code>lambda = 0.5</code> (hoop load twice axial load), making a tall 2:1 oval uniform at <code>1.50×</code>.</p>
+        </div>
+        <div class="drawer-block">
+          <h4>Stop-hole crack tip (Chapter 06)</h4>
+          <div class="drawer-eq">a = 32 mm, rho = 0.08 mm -> K_t = 41.0×<br>a = 32 mm, rho = 4.50 mm -> K_t = 6.33×</div>
+          <p>Blunting increases tip radius <code>rho</code> and drops peak stress concentration by 84.6%. It does not increase the yield strength of aluminum itself.</p>
+        </div>
+      </div>
+
+      <div class="drawer-panel" id="panel-assumptions" role="tabpanel" aria-labelledby="tab-assumptions" hidden>
+        <div class="drawer-block">
+          <span class="model-badge model-badge--analytical">Analytical</span>
+          <p>Axis-aligned ellipses, circles in wide plates, biaxial 2:1 superposition, and the Inglis crack-tip factor use closed-form linear elasticity equations.</p>
+        </div>
+        <div class="drawer-block">
+          <span class="model-badge model-badge--analogy">Visual analogy</span>
+          <p>Animated flow lines use a potential-flow-inspired detour formula around each cutout to show load crowding intuitively. They are not true principal stress trajectories inside a solid plate.</p>
+        </div>
+        <div class="drawer-block">
+          <span class="model-badge model-badge--simplified">Simplified model</span>
+          <p>Rounded-rectangle blending, intermediate rotation projections, multi-cutout spacing penalties, the Paris-inspired fatigue curve, and the thin tear-film threshold are educational approximations. Nothing here is aircraft certification software.</p>
+        </div>
+      </div>
+
+      <div class="drawer-panel" id="panel-refs" role="tabpanel" aria-labelledby="tab-refs" hidden>
+        <ol class="ref-list">
+          <li>C. E. Inglis (1913), <em>Stresses in a plate due to the presence of cracks and sharp corners</em>, Transactions of the Institution of Naval Architects.</li>
+          <li>G. Kirsch (1898), circular-hole elasticity solution in <em>Zeitschrift des Vereines deutscher Ingenieure</em>.</li>
+          <li>FAA <em>Lessons Learned from Civil Aviation Accidents</em>: de Havilland Comet 1 (G-ALYP Elba failure traced to ADF roof window corner; G-ALYU RAE water-tank test: 1,230 real flights plus 1,830 simulated tank flights failing at the forward escape hatch corner).</li>
+          <li>Nicky Case, <em>Explorable Explanations</em> design notes.</li>
+          <li>Typefaces (SIL OFL 1.1): Fraunces, Instrument Sans, and JetBrains Mono.</li>
+        </ol>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

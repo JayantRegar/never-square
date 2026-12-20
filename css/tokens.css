@@ -1,0 +1,168 @@
+/* Hallmark · shape: Editorial Scrollytelling Lab · theme: Aerospace Drafting Vellum + Water-Tank Navy (from ditail.md) · genre: editorial · job: try · hero: Split live Canvas rig · nav: Sticky chapter dots + mobile sheet · footer: Compact colophon · posture: Restrained */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, keeping Chapter 04 dark tank transition and nine-layer Canvas colors synced strictly through tokens without literal CSS colors */
+
+/* Theme A: Aerospace Drafting Vellum (Chapters 01-03, 05-07) */
+:root {
+  --bg-page: #f6f2e9;
+  --bg-recessed: #eae4d5;
+  --surface-card: #fffdf8;
+  --surface-panel: #e4e7ec;
+  --surface-foil: #d7dee8;
+  --ink: #14213d;
+  --ink-muted: #46536d;
+  --ink-subtle: #5a6780;
+  --line-hair: rgba(20, 33, 61, 0.14);
+  --line-strong: rgba(20, 33, 61, 0.28);
+  --line-grid: rgba(20, 33, 61, 0.055);
+  --line-ruler: rgba(20, 33, 61, 0.42);
+  --header-bg: rgba(246, 242, 233, 0.88);
+  --brass: #a87908;
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-ink: #fffdf8;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --snap-guide: #c026d3;
+
+  /* Colorblind-aware stress ramp */
+  --stress-safe: #0a9396;
+  --stress-safe-text: #06696b;
+  --stress-safe-soft: rgba(10, 147, 150, 0.13);
+  --stress-warn: #d97706;
+  --stress-warn-text: #9c4704;
+  --stress-warn-soft: rgba(217, 119, 6, 0.14);
+  --stress-high: #e85d04;
+  --stress-high-text: #b23a08;
+  --stress-high-soft: rgba(232, 93, 4, 0.14);
+  --stress-crit: #c1121f;
+  --stress-crit-text: #a20f1a;
+  --stress-crit-soft: rgba(193, 18, 31, 0.13);
+
+  /* Canvas substrate helpers */
+  --canvas-bg: #eeeae0;
+  --canvas-metal-a: #e8ebf0;
+  --canvas-metal-b: #d9dfe8;
+  --canvas-void: #f6f2e9;
+  --canvas-bevel: #9aa5b5;
+  --canvas-flow: rgba(20, 33, 61, 0.56);
+  --canvas-arrow: #14213d;
+  --canvas-amber: #b45309;
+  --canvas-foil-a: #d8e1eb;
+  --canvas-foil-b: #bac7d6;
+  --canvas-foil-stripe: #c1121f;
+  --canvas-crack: #14213d;
+  --canvas-crack-glow: #c1121f;
+  --canvas-patch: #b8c2d1;
+  --tank-water: rgba(56, 189, 248, 0.11);
+  --tank-amber: #fbbf24;
+  --scrim-bg: rgba(20, 33, 61, 0.42);
+  --track-groove: rgba(20, 33, 61, 0.18);
+  --knob-face: #fffdf8;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 3.1vw, 2.5rem);
+  --text-display: clamp(2.85rem, 5.8vw, 4.9rem);
+  --text-readout: clamp(1.7rem, 2.4vw, 2.25rem);
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  /* Shape & depth */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-full: 9999px;
+  --shadow-card: 0 2px 0 rgba(20, 33, 61, 0.08), 0 12px 26px -18px rgba(20, 33, 61, 0.24);
+  --shadow-press: 3px 3px 0 var(--ink);
+  --shadow-press-sm: 2px 2px 0 var(--ink);
+  --shadow-press-active: 1px 1px 0 var(--ink);
+  --shadow-groove: inset 0 1px 2px rgba(20, 33, 61, 0.25);
+  --shadow-knob: 0 2px 3px rgba(20, 33, 61, 0.28);
+
+  /* Motion */
+  --ease-lab: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-theme: 550ms;
+
+  /* Layout & layering */
+  --max-w: 1240px;
+  --header-h: 58px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-dropdown: 350;
+  --z-modal: 400;
+  --z-tooltip: 600;
+}
+
+/* Theme B: Chapter 04 Water-Tank Dark Navy Laboratory Mode */
+[data-theme='tank'] {
+  --bg-page: #0b192e;
+  --bg-recessed: #0f213b;
+  --surface-card: #122642;
+  --surface-panel: #173054;
+  --ink: #f1efe9;
+  --ink-muted: #c2d2e5;
+  --ink-subtle: #97b0cd;
+  --line-hair: rgba(148, 210, 238, 0.2);
+  --line-strong: rgba(148, 210, 238, 0.38);
+  --line-grid: rgba(148, 210, 238, 0.09);
+  --line-ruler: rgba(182, 214, 240, 0.56);
+  --header-bg: rgba(11, 25, 46, 0.9);
+  --brass: #d4a72c;
+  --accent-cobalt: #38bdf8;
+  --accent-cobalt-ink: #081526;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --snap-guide: #f0abfc;
+
+  --stress-safe: #14b8a6;
+  --stress-safe-text: #5eead4;
+  --stress-safe-soft: rgba(20, 184, 166, 0.18);
+  --stress-warn: #f59e0b;
+  --stress-warn-text: #fcd34d;
+  --stress-warn-soft: rgba(245, 158, 11, 0.18);
+  --stress-high: #fb923c;
+  --stress-high-text: #fdba74;
+  --stress-high-soft: rgba(251, 146, 60, 0.2);
+  --stress-crit: #ef4444;
+  --stress-crit-text: #fca5a5;
+  --stress-crit-soft: rgba(239, 68, 68, 0.22);
+
+  --canvas-bg: #0c1d35;
+  --canvas-metal-a: #1a355b;
+  --canvas-metal-b: #132a4a;
+  --canvas-void: #071222;
+  --canvas-bevel: #6fa7cc;
+  --canvas-flow: rgba(186, 230, 253, 0.62);
+  --canvas-arrow: #38bdf8;
+  --canvas-amber: #fbbf24;
+  --canvas-crack: #f1efe9;
+  --canvas-crack-glow: #ef4444;
+  --track-groove: rgba(148, 210, 238, 0.22);
+  --knob-face: #173054;
+  --shadow-card: 0 2px 0 rgba(4, 10, 22, 0.45), 0 14px 30px -16px rgba(4, 10, 22, 0.72);
+  --shadow-press: 3px 3px 0 rgba(4, 10, 22, 0.65);
+  --shadow-press-sm: 2px 2px 0 rgba(4, 10, 22, 0.65);
+  --shadow-press-active: 1px 1px 0 rgba(4, 10, 22, 0.65);
+}
