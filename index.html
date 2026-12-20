@@ -582,7 +582,7 @@
           </div>
           <div class="hero-copy__actions">
             <button type="button" class="btn btn--quiet btn--sm" id="bag-reset-btn">Reset wrappers</button>
-            <span class="mono" id="bag-note-readout">Drag past 14% to start the notched tear.</span>
+            <span class="mono" id="bag-note-readout">Drag past 13.3% to start the notched tear.</span>
           </div>
         </div>
 
@@ -619,7 +619,7 @@
       <div class="container split-lab">
         <div class="split-lab__copy">
           <h2 id="ch6-title">Blunt the crack tip to drop peak stress.</h2>
-          <p>A 32 mm crack with a razor tip (ρ = 0.08 mm) hits an Inglis stress factor of <strong>41.0×</strong>. Pick a repair tool and click the crack tip (or use the apply button) to test what actually changes.</p>
+          <p>A 32 mm crack with a razor tip (ρ = 0.08 mm) hits an Inglis stress factor of <strong>41.00×</strong>. Pick a repair tool and click the crack tip (or use the apply button) to test what actually changes.</p>
 
           <div class="tool-bay" role="group" aria-label="Crack repair tools">
             <button type="button" class="tool-btn" data-repair-tool="paint" aria-pressed="false">
@@ -642,9 +642,9 @@
             <button type="button" class="btn btn--quiet btn--sm" id="stop-reset-btn">Reset crack</button>
           </div>
 
-          <div class="status-banner" id="stop-status-banner" role="status">Ready: sharp tip sits at 41.0× stress concentration. Select a tool and apply it at the tip.</div>
+          <div class="status-banner" id="stop-status-banner" role="status">Ready: sharp tip sits at 41.00× stress concentration. Select a tool and apply it at the tip.</div>
 
-          <p class="note-strip note-strip--warn"><strong>What a stop-hole does and does not do:</strong> Drilling a round hole does not make the surrounding aluminum stronger. It increases the tip radius ρ to blunt the local peak (41.0× down to 6.33×, an 84.6% drop). Under continued cyclic loads a crack can still re-initiate at the hole edge, so real repairs require a doubler patch or part replacement.</p>
+          <p class="note-strip note-strip--warn"><strong>What a stop-hole does and does not do:</strong> Drilling a round hole does not make the surrounding aluminum stronger. It increases the tip radius ρ to blunt the local peak (41.00× down to 6.33×, an 84.6% drop). Under continued cyclic loads a crack can still re-initiate at the hole edge, so real repairs require a doubler patch or part replacement.</p>
         </div>
 
         <div class="rig-card">
@@ -660,7 +660,7 @@
           <div class="telemetry-bar">
             <div class="telemetry-kt">
               <span class="telemetry-kt__label">Tip K<sub>t</sub></span>
-              <span class="telemetry-kt__value" id="stop-kt-val">41.0×</span>
+              <span class="telemetry-kt__value" id="stop-kt-val">41.00×</span>
             </div>
             <div class="gauge-block">
               <div class="gauge-meta">
@@ -704,9 +704,9 @@
         </div>
 
         <div class="studio-toolbar">
-          <div class="studio-toolbar__group" role="group" aria-label="Studio material mode">
-            <button type="button" class="btn btn--sm" data-studio-mode="aluminum" aria-pressed="true">Aluminum sheet</button>
-            <button type="button" class="btn btn--quiet btn--sm" data-studio-mode="foil" aria-pressed="false">Thin tear film</button>
+          <div class="seg-group" role="group" aria-label="Studio material mode">
+            <button type="button" class="seg-btn" data-studio-mode="aluminum" aria-pressed="true">Aluminum sheet</button>
+            <button type="button" class="seg-btn" data-studio-mode="foil" aria-pressed="false">Thin tear film</button>
           </div>
           <div class="studio-toolbar__group">
             <button type="button" class="btn btn--quiet btn--sm" id="studio-undo-btn" disabled title="Undo (Ctrl+Z)">
@@ -907,7 +907,7 @@
         </div>
         <div class="drawer-block">
           <h4>Stop-hole crack tip (Chapter 06)</h4>
-          <div class="drawer-eq">a = 32 mm, rho = 0.08 mm -> K_t = 41.0×<br>a = 32 mm, rho = 4.50 mm -> K_t = 6.33×</div>
+          <div class="drawer-eq">a = 32 mm, rho = 0.08 mm -> K_t = 41.00×<br>a = 32 mm, rho = 4.50 mm -> K_t = 6.33×</div>
           <p>Blunting increases tip radius <code>rho</code> and drops peak stress concentration by 84.6%. It does not increase the yield strength of aluminum itself.</p>
         </div>
       </div>

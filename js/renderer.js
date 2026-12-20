@@ -507,7 +507,11 @@ export function drawCalipers(ctx, sheet, sheetMm, cutout, activeVar, pal) {
   };
 
   if (activeVar === 'a' || activeVar === null) {
-    drawDimLine(cx, cy, cx + hw, cy, `a=${(cutout.aEff ?? cutout.w / 2).toFixed(1)}`, activeVar === 'a');
+    // Draw semi-axis a on the left side opposite the right-edge MAX crosshair pin
+    // so small circles (e.g. 20 mm) never crowd the crosshair ring.
+    const aLabel = `a=${(cutout.aEff ?? cutout.w / 2).toFixed(1)}`;
+    const aSpan = hw;
+    drawDimLine(cx - aSpan, cy, cx, cy, aLabel, activeVar === 'a');
   }
   if (activeVar === 'b' || activeVar === null) {
     const labelY = cy - hh - 10;

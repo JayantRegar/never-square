@@ -2,6 +2,10 @@
 
 An interactive documentary-style engineering explorable on why airplane windows avoid sharp corners, and why snack bags add sharp notches on purpose.
 
+- **Live demo:** https://jayantregar.github.io/never-square/
+- **Source repository:** https://github.com/JayantRegar/never-square
+- **Thumbnail preview:** [`assets/thumbnail.png`](./assets/thumbnail.png)
+
 ## What You Can Explore
 - **01 The question:** Drag the corner radius on a live aluminum coupon rig and watch peak stress concentration and dimension calipers shift.
 - **02 The detour:** Compare a solid plate against an isolated round hole (exact Kirsch `3.00x` concentration regardless of diameter in a wide sheet).

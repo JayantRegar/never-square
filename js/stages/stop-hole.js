@@ -40,7 +40,7 @@ export function initStopHole() {
   function syncUI() {
     const kt = computeStopHoleKt(state.stopHole.crackLenMm, state.stopHole.tipRadiusMm);
     const band = getStressBand(kt);
-    if (ktVal) ktVal.textContent = `${kt.toFixed(1)}×`;
+    if (ktVal) ktVal.textContent = `${kt.toFixed(2)}×`;
     if (bandPill) bandPill.dataset.band = band.key;
     if (bandText) bandText.textContent = band.label;
     if (bandIcon) {
@@ -72,21 +72,24 @@ export function initStopHole() {
       state.stopHole.tipRadiusMm = 0.08;
       state.stopHole.outcome = 'failed';
       sfx.click();
-      setBanner('Patch paint hides the surface, yet the razor tip remains at ρ = 0.08 mm (41.0×). Try re-pressurizing.', 'warn');
-      announce('Patch paint applied. Crack tip remains sharp at 41 times stress.');
+      const ktNow = computeStopHoleKt(state.stopHole.crackLenMm, 0.08).toFixed(2);
+      setBanner(`Patch paint hides the surface, yet the razor tip remains at ρ = 0.08 mm (${ktNow}×). Try re-pressurizing.`, 'warn');
+      announce(`Patch paint applied. Crack tip remains sharp at ${ktNow} times stress.`);
     } else if (toolName === 'clamp') {
       state.stopHole.tipRadiusMm = 0.22;
       state.stopHole.outcome = 'slowing';
       sfx.click();
-      setBanner('Side clamp partly bridges load and softens growth in simulation, but the crack tip stays sharp (25.1×).', 'warn');
-      announce('Side clamp applied. Stress reduced partially, tip is still sharp.');
+      const ktNow = computeStopHoleKt(state.stopHole.crackLenMm, 0.22).toFixed(2);
+      setBanner(`Side clamp partly bridges load and softens growth in simulation, but the crack tip stays sharp (${ktNow}×).`, 'warn');
+      announce(`Side clamp applied. Stress reduced partially to ${ktNow} times, tip is still sharp.`);
     } else {
       state.stopHole.tipRadiusMm = 4.5;
       state.stopHole.outcome = 'blunted';
       drillPulse = 1.0;
       sfx.drill();
-      setBanner('Stop-hole drilled at the tip (ρ = 4.50 mm). Peak Kt dropped from 41.0× to 6.33× (84.6% drop). Remember: this is temporary arrest, not stronger metal.', 'safe');
-      announce('Stop-hole drilled. Peak stress dropped from 41 times to 6.3 times. Tip blunted.');
+      const ktNow = computeStopHoleKt(state.stopHole.crackLenMm, 4.5).toFixed(2);
+      setBanner(`Stop-hole drilled at the tip (ρ = 4.50 mm). Peak Kt dropped from 41.00× to ${ktNow}× (84.6% drop). Remember: this is temporary arrest, not stronger metal.`, 'safe');
+      announce(`Stop-hole drilled. Peak stress dropped from 41.00 times to ${ktNow} times. Tip blunted.`);
     }
     syncUI();
   }
@@ -115,7 +118,7 @@ export function initStopHole() {
     state.stopHole.pressureChecks = 0;
     state.stopHole.outcome = 'ready';
     drillPulse = 0;
-    setBanner('Ready: sharp tip sits at 41.0× stress concentration. Select a tool and apply it at the tip.');
+    setBanner('Ready: sharp tip sits at 41.00× stress concentration. Select a tool and apply it at the tip.');
     syncUI();
   }
 

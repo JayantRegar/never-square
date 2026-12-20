@@ -146,7 +146,6 @@ export function initStudio() {
     modeBtns.forEach((btn) => {
       const active = btn.dataset.studioMode === state.studio.mode;
       btn.setAttribute('aria-pressed', String(active));
-      btn.classList.toggle('btn--quiet', !active);
     });
     loadBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.studioLoad === state.studio.loadMode));

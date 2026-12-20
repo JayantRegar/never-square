@@ -8,7 +8,7 @@ import { sfx } from '../audio.js';
 import { announce } from '../a11y.js';
 
 const COUSIN_NOTES = {
-  snack: 'Drag past 14% to start the notched tear.',
+  snack: 'Drag past 13.3% to start the notched tear.',
   stamp: 'Perforations remove material bridges so sheets part cleanly along one line.',
   tape: 'Dispenser teeth punch tiny starter nicks right before the film stretches.',
 };
@@ -53,7 +53,7 @@ export function initChipBag() {
     if (tornNow && !state.chipBag.tornNotched) {
       state.chipBag.tornNotched = true;
       sfx.rip();
-      announce(`V-notch wrapper started tearing at ${Math.round(threshold)} percent force.`);
+      announce(`V-notch wrapper started tearing at ${threshold.toFixed(1)} percent force.`);
     }
     const tearProgress = tornNow ? Math.min(1, (p - threshold) / 48) : 0;
     const notchSep = 2 + tearProgress * 22 + (p / 100) * 3;

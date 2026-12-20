@@ -67,10 +67,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-decoration: none;
-  transition:
-    background-color var(--dur-micro) var(--ease-lab),
-    color var(--dur-micro) var(--ease-lab),
-    border-color var(--dur-micro) var(--ease-lab);
 }
 
 .chapter-dot:hover {
@@ -78,7 +74,8 @@
   color: var(--ink);
 }
 
-.chapter-dot[aria-current='step'] {
+.chapter-dot[aria-current='step'],
+.chapter-dot[aria-current='step']:hover {
   background: var(--ink);
   color: var(--bg-page);
   border-color: var(--ink);
@@ -114,10 +111,10 @@
 
 /* Chapter 01 Hero */
 .hero-section {
-  min-height: min(calc(100dvh - var(--header-h)), 790px);
+  min-height: min(calc(100dvh - var(--header-h)), 742px);
   display: flex;
   align-items: center;
-  padding-block: var(--space-xl);
+  padding-block: var(--space-md);
 }
 
 .hero-grid {
@@ -165,6 +162,19 @@
 
 .hero-rig {
   min-width: 0;
+}
+
+.hero-rig .rig-head {
+  padding: var(--space-xs) var(--space-md);
+}
+
+.hero-rig .telemetry-bar {
+  padding: var(--space-xs) var(--space-md);
+}
+
+.hero-rig .instrument-bay {
+  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-xs);
 }
 
 /* Chapters 01-03 Dual-Rail Scrollytelling Band */
@@ -472,5 +482,40 @@
 
   .brand__word {
     font-size: var(--text-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header__inner {
+    padding-inline: var(--space-sm);
+    gap: var(--space-xs);
+  }
+
+  .brand__word {
+    display: none;
+  }
+
+  .mobile-chapter-btn {
+    min-height: 36px;
+    padding: 0 var(--space-xs);
+    gap: var(--space-2xs);
+    font-size: var(--text-xs);
+  }
+
+  .header-actions {
+    gap: var(--space-2xs);
+  }
+
+  .header-actions .btn--icon {
+    position: relative;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .header-actions .btn--icon::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-2xs));
   }
 }

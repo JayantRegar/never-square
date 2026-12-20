@@ -30,9 +30,7 @@
   box-shadow: var(--shadow-press);
   transition:
     transform var(--dur-micro) var(--ease-lab),
-    box-shadow var(--dur-micro) var(--ease-lab),
-    background-color var(--dur-micro) var(--ease-lab),
-    color var(--dur-micro) var(--ease-lab);
+    box-shadow var(--dur-micro) var(--ease-lab);
 }
 
 .btn:hover:not(:disabled) {
@@ -97,7 +95,8 @@
   border-color: var(--ink);
 }
 
-.btn--icon[aria-pressed='true'] {
+.btn--icon[aria-pressed='true'],
+.btn--icon[aria-pressed='true']:hover:not(:disabled) {
   background: var(--ink);
   color: var(--bg-page);
   border-color: var(--ink);
@@ -223,8 +222,9 @@
 }
 
 .canvas-stage--hero {
-  aspect-ratio: 16 / 10.5;
-  min-height: 270px;
+  aspect-ratio: 16 / 8.8;
+  min-height: 230px;
+  max-height: 370px;
 }
 
 .canvas-stage--tank {
@@ -616,16 +616,14 @@
   border-radius: var(--r-md);
   background: var(--surface-card);
   text-align: left;
-  transition:
-    border-color var(--dur-micro) var(--ease-lab),
-    background-color var(--dur-micro) var(--ease-lab);
 }
 
 .cousin-btn:hover {
   border-color: var(--ink);
 }
 
-.cousin-btn[aria-pressed='true'] {
+.cousin-btn[aria-pressed='true'],
+.cousin-btn[aria-pressed='true']:hover {
   border-color: var(--accent-cobalt);
   background: var(--bg-recessed);
 }
@@ -659,16 +657,14 @@
   color: var(--ink);
   text-align: left;
   min-height: 68px;
-  transition:
-    background-color var(--dur-micro) var(--ease-lab),
-    border-color var(--dur-micro) var(--ease-lab);
 }
 
 .tool-btn:hover {
   background: var(--bg-recessed);
 }
 
-.tool-btn[aria-pressed='true'] {
+.tool-btn[aria-pressed='true'],
+.tool-btn[aria-pressed='true']:hover {
   background: var(--ink);
   color: var(--bg-page);
   border-color: var(--ink);
